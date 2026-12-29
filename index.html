@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Absen Kandidat Subud Jaksel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Bar -->
+  <header>
+    <div class="header-left">
+      <span class="app-badge" style="background:transparent;padding:0;">
+        <svg viewBox="0 0 200 200" width="28" height="28" xmlns="http://w3.org">
+          <circle cx="100" cy="100" r="98" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="84" fill="#002b80"/>
+          <circle cx="100" cy="100" r="76" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="68" fill="#002b80"/>
+          <circle cx="100" cy="100" r="60" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="52" fill="#002b80"/>
+          <circle cx="100" cy="100" r="44" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="36" fill="#002b80"/>
+          <circle cx="100" cy="100" r="28" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="21" fill="#002b80"/>
+          <circle cx="100" cy="100" r="14" fill="#f2c800"/>
+          <circle cx="100" cy="100" r="9.5" fill="#002b80"/>
+          <g stroke="#f2c800" stroke-width="4.2">
+            <line x1="100" y1="100" x2="100" y2="2"/>
+            <line x1="100" y1="100" x2="176.6" y2="38.9"/>
+            <line x1="100" y1="100" x2="195.5" y2="121.8"/>
+            <line x1="100" y1="100" x2="142.5" y2="188.3"/>
+            <line x1="100" y1="100" x2="57.5" y2="188.3"/>
+            <line x1="100" y1="100" x2="4.5" y2="121.8"/>
+            <line x1="100" y1="100" x2="23.4" y2="38.9"/>
+          </g>
+          <circle cx="100" cy="100" r="5" fill="#f2c800"/>
+        </svg>
+      </span>
+      <span>Absen Kandidat Subud Jaksel</span>
+    </div>
+
+    <input type="text" id="globalSearch" placeholder="Search..." oninput="handleSearch()">
+
+    <button type="button" class="btn-sync" onclick="fetchAll()">⟳ Sync</button>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Master Pane -->
+    <div class="master-pane">
+      <div class="pane-header">
+        <h2 id="viewTitle">Daftar Kandidat</h2>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="sortSelect" onchange="renderCurrentTab()" style="padding:6px 8px;border:1px solid #dadce0;border-radius:8px;font-size:12px;background:#fff;color:#202124;">
+            <option value="date_desc">Terbaru</option>
+            <option value="date_asc">Terlama</option>
+            <option value="name_asc">Nama A-Z</option>
+            <option value="name_desc">Nama Z-A</option>
+          </select>
+          <a id="topFormBtn" class="btn-add" href="https://google.com" target="_blank">+ Form Baru</a>
+        </div>
+      </div>
+
+      <!-- Quick Entry Form (Absen & Pendampingan) -->
+      <div id="quickFormBox" class="quick-form" style="display:none;"></div>
+
+      <!-- List Container -->
+      <div id="masterList" class="master-list"></div>
+    </div>
+
+    <!-- Right Detail Pane -->
+    <div id="detailPane" class="detail-pane">
+      <div class="detail-header">
+        <h3 id="detailTitle">Detail</h3>
+        <button type="button" class="btn-close-detail" onclick="tutupDetail()">✕ Tutup</button>
+      </div>
+      <div id="detailContent" class="detail-body">
+        <div class="empty-detail">Pilih data di sebelah kiri untuk melihat detail</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav>
+    <button type="button" class="active" onclick="bukaTab('kandidat', 'Daftar Kandidat', this)">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>Daftar Kandidat</span>
+    </button>
+
+    <button type="button" onclick="bukaTab('absen', 'Absen Kandidat', this)">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span>Absen Kandidat</span>
+    </button>
+
+    <button type="button" onclick="bukaTab('peninjauan', 'Peninjauan Kandidat', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      <span>Peninjauan Kandidat</span>
+    </button>
+
+    <button type="button" onclick="bukaTab('pembukaan', 'Pembukaan Kandidat', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+      <span>Pembukaan Kandidat</span>
+    </button>
+
+    <button type="button" onclick="bukaTab('pendampingan', 'Pendampingan Anggota', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>Pendampingan Anggota</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
